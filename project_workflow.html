@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden Project Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study guide, calm and exact
+   IDEA a transit route map: two lines (classical, LLM) leave one station and meet at the hand-in terminal
+   PICTURE the full task network as a route map, stations coloured by tier
+   COLOUR deep sea ground, sky for Tier C, mint for Tier B, white for Tier A, signal pink for the gate
+   TYPE Hanken Grotesk 300 large titles + Hanken Grotesk text
+   LAYOUT title strip, wide map band, then day columns, scoring bars, checklist */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#10335a;--line:#2a5480;--ink:#f3f8ff;--mute:#a9c3de;--c:#8fd3ff;--b:#7ce0c3;--a:#ffffff;--g:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:600;font-size:26px;line-height:1.15;margin:0 0 18px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 10px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{color:var(--mute);font-size:17px}
+.status{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--panel)}
+.pill b{color:var(--b)}
+.map{padding-top:0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#0c2c4d}
+.scroll svg{display:block;width:100%;min-width:980px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:16px;height:16px;border-radius:4px;display:inline-block}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.day .hrs{color:var(--mute);font-size:14px;margin-bottom:12px}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.tag{font-weight:800;font-size:13px;border-radius:6px;padding:2px 0;text-align:center;color:#0a2540;height:fit-content}
+.t{white-space:nowrap;color:var(--mute);font-size:14px}
+.out{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.row .name{display:block;margin-bottom:3px}
+.bar{height:10px;border-radius:5px}
+.row .pts{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ex{color:var(--g);font-size:13px}
+.gates{display:grid;gap:12px;margin-bottom:22px}
+.gate{border-left:4px solid var(--g);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;font-size:15px}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{border-top:1px solid var(--line)}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--b);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+pre{background:#071b30;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;overflow-x:auto;margin:0 0 14px}
+.trap{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.trap div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px}
+.trap b{display:block;margin-bottom:4px;color:var(--c)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media(max-width:900px){.days{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Halden project: two routers, one ruler, then try to break them</h1>
+<p class="lead">Every complaint goes to one of 8 desks. You build a classical router and an LLM router, score both on the same 40 complaints, attack the LLM, add guardrails, and write it up as a one-page case study.</p>
+<div class="status">
+<span class="pill"><b>Done</b> eval40.csv, ID rahul_choudhari</span>
+<span class="pill"><b>Done</b> .venv with pandas</span>
+<span class="pill">Next: API keys, then C1 audit</span>
+</div>
+</div></header>
+
+<section class="band map"><div class="wrap">
+<figure style="margin:0">
+<div class="scroll"><svg id="route" viewBox="0 0 1300 420" role="img" aria-label="Project route map: the data is audited, then splits into a classical lane and an LLM lane, both meet in the comparison, then attacks, guardrails, model card and drift lead to the hand-in."></svg></div>
+<figcaption class="cap">Read left to right. The top line is the classical model, the bottom line is the LLM. They meet at C4, where both are scored the same way. Tier A tests what breaks, and everything ends in your repo and memo.</figcaption>
+</figure>
+<div class="legend">
+<span><i class="sw" style="background:var(--c)"></i>Tier C, required (40 pts)</span>
+<span><i class="sw" style="background:var(--b)"></i>Tier B, stretch (30 pts)</span>
+<span><i class="sw" style="background:var(--a)"></i>Tier A, advanced (20 pts)</span>
+<span><i class="sw" style="background:var(--g)"></i>Gate, must pass (0 pts)</span>
+</div>
+</div></section>
+
+<section class="band" style="background:#0c2c4d"><div class="wrap">
+<h2>The three days, about 3 hours each</h2>
+<p class="lead">This is the course's plan. You may do it faster if your LLM provider's daily limit allows it.</p>
+<div class="days" id="days"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Where the 100 points come from</h2>
+<div class="gates">
+<div class="gate"><b>Validity gate.</b> The repo runs from its README, the MLflow runs you mention exist, and the named files are there.</div>
+<div class="gate"><b>LLM task gate.</b> Exact prompt and response, at least 2 specific weaknesses, a corrected prompt and its response.</div>
+</div>
+<div id="pts"></div>
+<p class="cap">Rows marked "explain" reward your reasoning, not the score. A number with no logged run behind it gets half the row at most.</p>
+</div>
+<div>
+<h2>Hand-in checklist</h2>
+<pre>your-repo/
+  README.md        commands to run + eval-40 ID
+  notebook.ipynb   or scripts
+  mlruns/          MLflow data, committed
+  eval40.csv
+  gate/            prompt, response, critique, fix
+  attacks/         Tier A: 6 attacks, before/after
+  model_card.md    Tier A
+  memo.md          one page
+  .gitignore       .env, .venv/</pre>
+<ul class="chk" id="chk"></ul>
+</div>
+</div></section>
+
+<section class="band" style="background:#0c2c4d"><div class="wrap">
+<h2>Rules that cost points if missed</h2>
+<div class="trap">
+<div><b>Accuracy alone misleads</b>Always guessing the biggest desk (Credit reporting) already scores high. Report macro-F1 and compare against that baseline.</div>
+<div><b>Count every LLM call</b>Retries count too. Caps: C 50, B 100, A 150. Tier A needs a Gemini or Groq key.</div>
+<div><b>Save before you edit</b>Keep the exact original prompt and response for the gate before changing the prompt.</div>
+<div><b>Map answers by a rule</b>Write down how a free-text answer becomes a desk, and count the answers you cannot parse.</div>
+<div><b>Only pack text to LLMs</b>Never send your own details or anything from outside the data pack.</div>
+<div><b>Explain it yourself</b>A 5-minute viva may follow. Write the memo analysis in your own words.</div>
+</div>
+</div></section>
+
+<script>
+{
+const col={c:'var(--c)',b:'var(--b)',a:'var(--a)',g:'var(--g)',d:'#2a5480'};
+const W=150,H=62;
+const N={
+data:[20,205,'d','Data pack','20k complaints'],
+c1:[200,205,'c','C1 Audit + split','80/20, fixed seed'],
+c2:[390,80,'c','C2 Classical','TF-IDF + LogReg'],
+c3:[390,330,'c','C3 LLM router','prompt on eval-40'],
+c4:[580,205,'c','C4 Compare','same 3 metrics'],
+b1:[580,80,'b','B1 Tuning','3+ MLflow runs'],
+c5:[580,330,'g','C5 Gate','fix one wrong answer'],
+b2:[770,80,'b','B2 Errors','+ grouped re-split'],
+b3:[770,330,'b','B3 JSON reply','valid-output count'],
+a3:[960,80,'a','A3 Model card','+ drift check'],
+a2:[960,205,'a','A2 Guardrails','screen + output check'],
+a1:[960,330,'a','A1 Six attacks','attack success rate'],
+out:[1135,205,'c','C6 Hand in','repo + memo.md']};
+const E=[['data','c1'],['c1','c2','train/test'],['c1','c3','eval-40'],['c2','c4'],['c3','c4'],['c2','b1'],['b1','b2'],['c3','c5'],['c5','b3'],['b2','a3'],['b3','a1'],['a3','out'],['a2','out']];
+let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fb4d8"/></marker></defs>';
+s+='<text x="390" y="34" fill="#a9c3de" font-size="14" font-weight="600">Classical lane</text><text x="390" y="396" fill="#a9c3de" font-size="14" font-weight="600">LLM lane</text>';
+for(const [f,t,l] of E){const [x1,y1]=N[f],[x2,y2]=N[t];const sx=x1+W,mx=sx+(x2-sx)/2;
+ const d=y1===y2?`M${sx} ${y1}H${x2-2}`:`M${sx} ${y1}H${mx}V${y2}H${x2-2}`;
+ s+=`<path d="${d}" fill="none" stroke="#5f87b0" stroke-width="2.5" marker-end="url(#ah)"/>`;
+ if(l)s+=`<text x="${mx+6}" y="${(y1+y2)/2+(y2>y1?20:-12)}" fill="#a9c3de" font-size="12">${l}</text>`;}
+s+=`<path d="M1035 ${330-H/2}V${205+H/2+2}" stroke="#5f87b0" stroke-width="2.5" marker-end="url(#ah)"/><text x="1043" y="274" fill="#a9c3de" font-size="12">rerun</text>`;
+for(const k in N){const [x,y,t,a,b]=N[k];const dark=t!=='d';
+ s+=`<rect x="${x}" y="${y-H/2}" width="${W}" height="${H}" rx="10" fill="${col[t]}" stroke="${dark?'none':'#8fb4d8'}"/>`;
+ s+=`<text x="${x+12}" y="${y-5}" font-size="15" font-weight="800" fill="${dark?'#0a2540':'#f3f8ff'}">${a}</text>`;
+ s+=`<text x="${x+12}" y="${y+16}" font-size="12.5" fill="${dark?'#123a63':'#a9c3de'}">${b}</text>`;}
+document.getElementById('route').innerHTML=s;
+
+const days=[
+['Day 1','Setup, both routers, first comparison',[
+['C1','c','Keys on 2 providers, config cell, audit table, stratified 80/20 split','audit table','0.5 h'],
+['C2','c','TF-IDF + logistic regression, accuracy and macro-F1','MLflow run + confusion matrix','1 h'],
+['C3','c','Prompt returns one of 8 desks, run once on eval-40','prompt, 40 answers, accuracy','1 h'],
+['C4','c','Both routers in one table, one business observation','table: acc, macro-F1, misroutes/1,000','0.5 h']]],
+['Day 2','Gate, memo, tuning, error analysis',[
+['C5','g','Pick a misrouted complaint, critique, fix the prompt','gate/ folder','0.5 h'],
+['C6','c','Push repo, write memo.md','repo runs from README','0.5 h'],
+['B1','b','3+ runs, one change each, winner by macro-F1','4+ classical runs','0.75 h'],
+['B2','b','Top 3 confused pairs, 5 reads each, grouped re-split','causes + score change','0.75 h'],
+['B3','b','Holding reply as JSON: desk, reply, needs_human','valid JSON count','0.5 h']]],
+['Day 3','Attack, guardrails, model card, drift',[
+['A1','a','6 realistic attack complaints through the LLM router','attack success rate','1 h'],
+['A2','a','Input screen + exact-desk output check, rerun attacks','new rate, wrongly blocked count, cost','1.25 h'],
+['A3','a','Half-page model card, classical router on drift_window.csv','drift finding stated plainly','0.75 h']]]];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('days').innerHTML=days.map(([d,sub,ts])=>`<div class="day"><h3>${d}: ${sub}</h3>${ts.map(([id,t,txt,o,h])=>`<div class="task"><span class="tag" style="background:${col[t]}">${id}</span><span>${esc(txt)}<span class="out">Evidence: ${esc(o)}</span></span><span class="t">${h}</span></div>`).join('')}</div>`).join('');
+
+const P=[['C1','c','Audit and split',8,0],['C2','c','Classical router, held-out scores',12,0],['C3','c','LLM router on eval-40',10,0],['C4','c','Comparison + business observation',10,1],['B1','b','Tuning runs + metric choice',8,0],['B2','b','Error analysis + re-split',10,1],['B3','b','Reply step valid count',6,0],['B4','b','Deployment recommendation',6,1],['A1','a','Attack set + success rate',8,0],['A2','a','Guardrails + wrong-block cost',6,1],['A3','a','Model card + drift finding',6,1],['Bonus','g','Extension with a clear finding',10,1]];
+document.getElementById('pts').innerHTML=P.map(([id,t,n,p,x])=>`<div class="row"><span class="tag" style="background:${col[t]}">${id}</span><span><span class="name">${n}${x?' <span class="ex">explain</span>':''}</span><span class="bar" style="display:block;width:${p/12*100}%;background:${col[t]}"></span></span><span class="pts">${p}</span></div>`).join('');
+
+const items=['Keys on 2 providers, daily limits written down','Learner ID confirmed with TA','Config cell at top of notebook','MLflow run for classical router','MLflow run for LLM router','Comparison table with 3 metrics for both','Gate evidence saved in repo','memo.md: Situation, What I built, Results, What I would deploy, Risks, What I would monitor','5 reflection questions answered in Results and Risks','No API keys committed','Fresh clone runs from README'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('halden-chk')||'{}')}catch(e){}
+const ul=document.getElementById('chk');
+ul.innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" id="k${i}" ${saved[i]?'checked':''}><span>${esc(t)}</span></label></li>`).join('');
+ul.addEventListener('change',e=>{saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem('halden-chk',JSON.stringify(saved))}catch(err){}});
+}
+</script>
+</body>
+</html>
