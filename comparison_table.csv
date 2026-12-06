@@ -1,0 +1,4 @@
+,accuracy,macro_f1,misroutes_per_1000
+"Classical (held-out 4,000)",0.856,0.683,144.0
+Classical (eval-40),0.5,0.513,500.0
+LLM (eval-40),0.775,0.768,225.0
