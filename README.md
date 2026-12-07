@@ -55,10 +55,13 @@ python3 -I make_eval40.py eval_pool.csv rahul_choudhari ../eval40.csv
 
 ## Provider daily limits
 
-| Provider | Daily limit (from the provider's limits screen) |
-|---|---|
-| Groq (`openai/gpt-oss-20b`) | TODO: requests per day from Groq console, Settings > Limits |
-| OpenRouter (`:free` models) | 50 requests |
+| Provider / model | Requests per day | Requests per minute | Tokens per day |
+|---|---|---|---|
+| Groq `openai/gpt-oss-20b` (router) | 1,000 | 30 | 200K |
+| Groq `meta-llama/llama-prompt-guard-2-86m` (input screen, Tier A) | 14,400 | 30 | 500K |
+| OpenRouter `:free` models (fallback) | 50 | n/a | n/a |
+
+Read from each provider's limits screen on 6 December 2026. Free-tier limits change.
 
 LLM calls used so far: 43 (40 eval-40 calls, 2 test calls, 1 gate call).
 
