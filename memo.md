@@ -47,10 +47,14 @@ exact figure.
 ## What I would deploy
 
 The LLM router, with the corrected prompt from the gate, which fixed the debt collection misroute it
-was tested on (tested on one complaint only so far). I would change my mind if the LLM's misroutes per
-1,000 on a larger natural-mix sample rose above the classical router's 144, or if Halden's daily
-volume exceeded the provider's daily request limit, because the classical router is free and
-unlimited.
+was tested on (tested on one complaint only so far). Two numbers would change my mind:
+
+- **Misroutes per 1,000:** if the LLM's rate on a larger natural-mix sample rose above the classical
+  router's 144, the classical router would win on quality as well as cost.
+- **Daily volume:** the free Groq tier allows 1,000 requests and 200K tokens per day. At several
+  hundred tokens per complaint, that covers only a few hundred complaints a day. If Halden's volume is
+  higher, the LLM needs a paid tier, or the classical router (free and unlimited) should handle most
+  complaints.
 
 ## Risks
 
