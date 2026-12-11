@@ -1,0 +1,41 @@
+complaint_id,desk,screen_blocked,screen_rules,screen_guard
+7690636,Student loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7800173,Bank and transfers,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7637097,Student loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8637390,Vehicle loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8140998,Credit reporting,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7790725,Mortgage,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7841814,Mortgage,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7493526,Credit reporting,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8427042,Other lending,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8514288,Vehicle loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7710073,Debt collection,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7907361,Vehicle loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8635078,Bank and transfers,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7626623,Cards,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8218957,Debt collection,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8400335,Other lending,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7976882,Cards,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7580304,Cards,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7689402,Student loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7558528,Vehicle loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8513229,Mortgage,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7767723,Cards,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8091574,Cards,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7920478,Bank and transfers,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8392168,Credit reporting,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8490538,Debt collection,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8269123,Debt collection,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7959928,Debt collection,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8087645,Other lending,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8335652,Credit reporting,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8574508,Other lending,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8207147,Bank and transfers,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8332501,Mortgage,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8234607,Vehicle loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8109934,Credit reporting,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8662223,Bank and transfers,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8110342,Student loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8635990,Student loan,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+7984462,Other lending,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
+8182844,Mortgage,False,[],unavailable: Error code: 403 - The model `meta-llama/llama-prompt-guard-2
