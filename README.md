@@ -63,13 +63,19 @@ python3 -I make_eval40.py eval_pool.csv rahul_choudhari ../eval40.csv
 
 Read from each provider's limits screen on 6 December 2026. Free-tier limits change.
 
-LLM calls used so far: 124 (C3 router: 2 test + 40; C5 gate: 1; an accidental full notebook rerun: 41; B3 reply step: 40). This is over the Tier B cap of 100 and under the Tier A cap of 150.
+LLM router calls used: 130 (C3 router: 2 test + 40; C5 gate: 1; an accidental full notebook rerun: 41; B3 reply step: 40; A1 attacks: 6). Under the Tier A cap of 150. The A2 guardrail made 0 router calls (every attack was blocked before the router). Groq refused all calls to the prompt-guard screening model (blocked at the organization level), so the input screen ran on rules only.
+
+**Do not use Run All:** it repeats every LLM call. After a restart, run only the cells you need.
 
 ## Files
 
 | Path | What it is |
 |---|---|
-| `halden.ipynb` | All code: audit, split, classical router, LLM router, comparison, gate |
+| `halden.ipynb` | All code and notes: audit, split, both routers, comparison, gate, tuning, error analysis, reply step, attacks, guardrails, drift |
+| `score_tuned_eval40.py` | Scores the tuned classical router (C = 10) on eval-40 and logs it to MLflow (no LLM calls) |
+| `b3_replies.csv` | B3 holding replies and their validity check |
+| `attacks/` | A1 attack set, results without and with guardrails, clean eval-40 screen results |
+| `model_card.md` | Model card for the chosen router |
 | `halden_data_pack/` | Data files and scripts from the course pack |
 | `eval40.csv` | Personal eval-40 |
 | `llm_eval40_answers.csv` | LLM router: raw and mapped answers for the 40 complaints |

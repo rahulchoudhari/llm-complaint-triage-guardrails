@@ -49,13 +49,22 @@ unlimited classical router should take most of the traffic.
 
 - **Who is hurt:** the classical router fails small-desk customers (Vehicle loan 1 of 5 correct); the
   LLM fails debt collection customers (1 of 5), whose complaints about collectors become report disputes.
-- **Manipulation:** the LLM obeys text inside complaints; no guardrail is built or measured yet.
+- **Manipulation:** without guardrails, 4 of 6 planted-instruction attacks worked (two changed the
+  desk, two leaked the prompt). An input screen plus an exact-desk output check cut that to 0 of 6,
+  with 0 of 40 clean complaints wrongly blocked (3 of 20,000 sample complaints flagged). The cost of
+  a wrong block is one complaint sent to human review, about one every five days at 1,000 a day,
+  which is worth it. The rules were written with these attacks in view, so new phrasings may pass.
+- **Drift:** on November-December 2025 complaints the classical router dropped from 131 to 166
+  misroutes per 1,000; complaints got longer and the mix moved toward Debt collection, its weakest desk.
 - **Data:** complaint text leaves Halden for an external provider.
 - **Replies:** valid JSON is not a correct reply; misrouted complaints got replies naming the wrong team.
-- **Budget:** I used 124 LLM calls, over the Tier B cap of 100, after a full notebook rerun.
+- **Budget:** I used 130 LLM calls (under the Tier A cap of 150), including 41 from an accidental
+  full notebook rerun.
 
 ## What I would monitor
 
-Weekly: misroutes per 1,000 by desk from re-route records, desk mix against training, unparseable
-answers and invalid replies, LLM calls against the daily limit, and a hand-read sample of complaints
-routed to Credit reporting, where both routers' mistakes collect.
+Weekly: misroutes per 1,000 by desk from re-route records, desk mix and median length against
+training, the screen's block rate and a read of every blocked complaint, unparseable answers and
+invalid replies, LLM calls against the daily limit, and a hand-read sample of complaints routed to
+Credit reporting, where both routers' mistakes collect. Retrain if macro-F1 on a fresh labelled
+sample falls below about 0.70.
