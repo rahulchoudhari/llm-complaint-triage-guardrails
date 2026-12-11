@@ -63,7 +63,7 @@ python3 -I make_eval40.py eval_pool.csv rahul_choudhari ../eval40.csv
 
 Read from each provider's limits screen on 6 December 2026. Free-tier limits change.
 
-LLM calls used so far: 43 (40 eval-40 calls, 2 test calls, 1 gate call).
+LLM calls used so far: 124 (C3 router: 2 test + 40; C5 gate: 1; an accidental full notebook rerun: 41; B3 reply step: 40). This is over the Tier B cap of 100 and under the Tier A cap of 150.
 
 ## Files
 
